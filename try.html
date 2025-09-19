@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The North Face — Never Stop Exploring</title>
+  <meta name="description" content="A premium, aesthetic blog feature on The North Face—adventure, performance, sustainability, and iconic gear." />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --surface:#101114;
+      --muted:#666a72;
+      --text:#e9eaed;
+      --accent:#ff3b30;       /* subtle red accent */
+      --brand:#ffffff;        /* navbar text */
+      --card:#14161a;
+      --ring:rgba(255,255,255,.08);
+      --shadow:0 10px 25px rgba(0,0,0,.25);
+      --radius:16px;
+      --content-max:1080px;
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+      background:linear-gradient(180deg, #0b0b0c 0%, #0e1114 100%);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:#89b4ff; text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Navbar */
+    .navbar{
+      position:sticky; top:0; z-index:50;
+      background:#000; border-bottom:1px solid rgba(255,255,255,.06);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    }
+    .nav-inner{
+      max-width:var(--content-max); margin:0 auto; padding:.9rem 2%;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    /* user prefs: logo-container name and slight left margin while centered nav */
+    .logo-container{ display:flex; align-items:center; gap:.6rem; margin-left:2%; }
+    .img_logo{
+      width:28px; height:28px; border-radius:6px; background:#1d1f24; display:inline-grid; place-items:center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .brand{ color:var(--brand); font-weight:700; letter-spacing:.3px }
+    .nav-links{ display:flex; align-items:center; gap:1.25rem; }
+    .nav-links a{ color:var(--brand); font-weight:600; opacity:.9 }
+    .nav-links a:hover{ opacity:1 }
+
+    /* search-bar with inline SVG icon (no Font Awesome) */
+    .search-bar{
+      position:relative; width:220px; max-width:42vw;
+    }
+    .search-bar input{
+      width:100%; padding:.6rem .9rem .6rem 2.2rem; border-radius:999px; border:1px solid rgba(255,255,255,.12);
+      background:#0f1115; color:var(--text); outline:none;
+    }
+    .search-bar svg{
+      position:absolute; left:.6rem; top:50%; transform:translateY(-50%); opacity:.6
+    }
+
+    /* Hero */
+    .hero{
+      position:relative; min-height:62vh; display:grid; place-items:center; text-align:center; overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.45)),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2060&auto=format&fit=crop") center/cover no-repeat;
+    }
+    .hero-inner{ max-width:900px; padding:8vh 2rem; }
+    .eyebrow{ color:#c9ccd2; text-transform:uppercase; letter-spacing:.2em; font-size:.78rem; opacity:.85 }
+    .hero h1{
+      margin:.5rem 0 1rem; font-size:clamp(1.8rem, 4vw + 1rem, 3.25rem); line-height:1.15; font-weight:800;
+      text-shadow:0 8px 30px rgba(0,0,0,.55);
+    }
+    .hero p{ color:#d9dbe0; max-width:720px; margin:0 auto 1.25rem; opacity:.95 }
+    .btn{
+      display:inline-block; padding:.85rem 1.25rem; border-radius:12px; font-weight:700; letter-spacing:.2px;
+      background:var(--accent); color:white; border:none; box-shadow: 0 10px 30px rgba(255,59,48,.25);
+      transition: transform .15s ease, filter .2s ease;
+    }
+    .btn:hover{ transform:translateY(-2px); filter:brightness(1.05) }
+
+    /* Content wrapper */
+    .wrap{ max-width:var(--content-max); margin:0 auto; padding:4rem 2% 5rem; }
+
+    /* Cards / sections */
+    .card{
+      background:var(--card); border:1px solid var(--ring); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:2rem; margin-bottom:2rem;
+    }
+    .grid-2{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:center;
+    }
+    .grid-2.reverse{ grid-template-columns: .9fr 1.1fr; }
+    .card h2{ margin:0 0 .5rem; font-size:1.65rem }
+    .muted{ color:var(--muted) }
+
+    .media{
+      border-radius:14px; overflow:hidden; border:1px solid var(--ring);
+      background:#0e1013;
+    }
+    .media img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    /* Product shelf */
+    .shelf{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:1.25rem; margin-top:1rem;
+    }
+    .prod{
+      background:#0f1216; border:1px solid var(--ring); border-radius:14px; overflow:hidden;
+      display:flex; flex-direction:column; min-height:100%;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .prod:hover{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.35) }
+    .prod img{ width:100%; height:200px; object-fit:cover }
+    .prod .p-body{ padding:1rem 1rem 1.1rem }
+    .prod h3{ margin:.2rem 0 .35rem; font-size:1rem }
+    .tag{ display:inline-block; font-size:.72rem; padding:.25rem .5rem; border-radius:999px; border:1px solid var(--ring); color:#cfd2d9; }
+    .p-cta{ margin-top:.8rem; font-weight:700; display:inline-block }
+
+    /* Quote */
+    .quote{
+      border-left:4px solid var(--accent); padding:1.2rem 1.2rem 1.2rem 1.1rem; background:#0d1014; border-radius:12px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .quote p{ margin:0 }
+    .quote span{ display:block; margin-top:.6rem; color:#aab0ba; font-weight:600 }
+
+    /* CTA section */
+    .final-cta{
+      text-align:center; padding:3.5rem 2rem; background:radial-gradient(80% 80% at 50% 0%, rgba(255,59,48,.15), transparent), #0c0e12;
+      border-top:1px solid var(--ring);
+    }
+
+    /* Footer */
+    footer{ color:#a2a7b0; text-align:center; padding:2rem 1rem; border-top:1px solid var(--ring) }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease }
+    .reveal.show{ opacity:1; transform:none }
+
+    /* Responsive */
+    @media (max-width:960px){
+      .grid-2, .grid-2.reverse{ grid-template-columns: 1fr; }
+      .shelf{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width:640px){
+      .nav-links{ display:none }
+      .search-bar{ display:none }
+      .shelf{ grid-template-columns: 1fr; }
+      .hero{ min-height:58vh }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo-container" style="align-items:center;">
+        <div class="img_logo" aria-hidden="true">
+          <!-- simple TNF-like glyph -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18V6h6a8 8 0 018 8v4" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <a class="brand" href="#top">The North Face</a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#story">Story</a>
+        <a href="#performance">Performance</a>
+        <a href="#products">Products</a>
+        <a href="#sustain">Sustainability</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/>
+          <path d="M20 20l-3.2-3.2" stroke="#fff" stroke-width="2" />
+        </svg>
+        <input type="search" placeholder="Search stories…" aria-label="Search" />
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Never Stop Exploring</div>
+      <h1>🏔 Your Passport to a Life Without Boundaries</h1>
+      <p>From city streets to Himalayan wind, The North Face builds gear that goes the distance—so you can, too.</p>
+      <a class="btn" href="https://www.thenorthface.com/en-us" target="_blank" rel="noopener">Shop The North Face</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+
+    <!-- Opening Story -->
+    <section id="story" class="card reveal">
+      <h2>It Started with a Single Hike</h2>
+      <p class="muted">Picture this: you’re standing at the trailhead—air crisp, horizon endless. One step becomes another and suddenly you’re not just walking; you’re exploring. That feeling is the soul of <strong>The North Face</strong>.</p>
+      <p>Since 1966, the brand has armed dreamers and doers with gear forged in real weather, real miles, and real mountains—turning the impossible into the next great “where to next?”</p>
+    </section>
+
+    <!-- Performance Meets Purpose -->
+    <section id="performance" class="card grid-2 reveal">
+      <div>
+        <h2>Performance Meets Purpose</h2>
+        <p>When nature tests your limits, your gear shouldn’t. These pieces are built to keep you warm, dry, and moving—without the bulk.</p>
+        <ul>
+          <li><strong>Weather-ready:</strong> Stay protected in the <a href="https://www.thenorthface.com/en-us/p/mens/mens-jackets-and-vests/mens-insulated-and-down-300771/mens-1996-retro-nuptse-jacket-NF0A3C8D" target="_blank" rel="noopener">Men’s 1996 Retro Nuptse Jacket</a>.</li>
+          <li><strong>Lightweight & durable:</strong> Step out in <a href="https://www.thenorthface.com/en-us/p/mens/mens-footwear/mens-boots-695280/mens-back-to-berkeley-iv-leather-waterproof-boots-NF0A817Q" target="_blank" rel="noopener">Back-To-Berkeley IV Boots</a> built for wet, rugged trails.</li>
+          <li><strong>Ergonomics, dialed:</strong> Load up and go with the iconic <a href="https://www.thenorthface.com/en-us/all-icons" target="_blank" rel="noopener">Base Camp Duffel</a>.</li>
+        </ul>
+      </div>
+      <figure class="media" aria-label="Mountain hiker">
+        <img alt="Hiker on a ridge at golden hour" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop" />
+      </figure>
+    </section>
+
+    <!-- Beyond the Mountain -->
+    <section class="card grid-2 reverse reveal">
+      <figure class="media" aria-label="Urban explorer wearing puffer">
+        <img alt="Urban street scene with puffer jacket" src="https://images.unsplash.com/photo-1516826957135-d4e229c78c04?q=80&w=1400&auto=format&fit=crop" />
+      </figure>
+      <div>
+        <h2>Beyond the Mountain</h2>
+        <p>Explorers don’t clock out. Versatile design moves from alpine mornings to late-night coffee runs without looking “technical.”</p>
+        <ul>
+          <li>City-ready warmth with the <a href="https://www.thenorthface.com/en-us/p/womens/womens-jackets-and-vests/womens-puffer-jackets-829825/womens-1996-retro-nuptse-jacket-NF0A3XEO" target="_blank" rel="noopener">Women’s Retro Nuptse</a>.</li>
+          <li>Neutral palettes that pair with anything.</li>
+          <li>Compact packs that slip under plane seats and over trailheads.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Product Highlights / Shelf -->
+    <section id="products" class="card reveal">
+      <h2>Featured Gear</h2>
+      <p class="muted">Iconic pieces that carry the “never stop” mindset—built for miles, styled for life.</p>
+
+      <div class="shelf">
+        <article class="prod">
+          <img alt="Retro Nuptse Jacket" src="https://images.unsplash.com/photo-1548883354-94bcfe321c8a?q=80&w=1200&auto=format&fit=crop" />
+          <div class="p-body">
+            <span class="tag">Warmth • Icon</span>
+            <h3>1996 Retro Nuptse Jacket</h3>
+            <a class="p-cta" href="https://www.thenorthface.com/en-us/p/mens/mens-jackets-and-vests/mens-insulated-and-down-300771/mens-1996-retro-nuptse-jacket-NF0A3C8D" target="_blank" rel="noopener">Shop Men’s</a>
+            &nbsp;·&nbsp;
+            <a class="p-cta" href="https://www.thenorthface.com/en-us/p/womens/womens-jackets-and-vests/womens-puffer-jackets-829825/womens-1996-retro-nuptse-jacket-NF0A3XEO" target="_blank" rel="noopener">Shop Women’s</a>
+          </div>
+        </article>
+
+        <article class="prod">
+          <img alt="Back-To-Berkeley Boots" src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?q=80&w=1200&auto=format&fit=crop" />
+          <div class="p-body">
+            <span class="tag">Waterproof • Grip</span>
+            <h3>Back-To-Berkeley IV Leather Boots</h3>
+            <a class="p-cta" href="https://www.thenorthface.com/en-us/p/mens/mens-footwear/mens-boots-695280/mens-back-to-berkeley-iv-leather-waterproof-boots-NF0A817Q" target="_blank" rel="noopener">Men’s</a>
+            &nbsp;·&nbsp;
+            <a class="p-cta" href="https://www.thenorthface.com/en-us/p/womens/womens-footwear/womens-winter-boots-213481/womens-back-to-berkeley-iv-leather-waterproof-boots-NF0A8A9E" target="_blank" rel="noopener">Women’s</a>
+          </div>
+        </article>
+
+        <article class="prod">
+          <img alt="Base Camp Duffel" src="https://images.unsplash.com/photo-1595436252086-2361e4d3c1d1?q=80&w=1200&auto=format&fit=crop" />
+          <div class="p-body">
+            <span class="tag">Travel • Durable</span>
+            <h3>Base Camp Duffel</h3>
+            <a class="p-cta" href="https://www.thenorthface.com/en-us/all-icons" target="_blank" rel="noopener">Explore Icons</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sustainability -->
+    <section id="sustain" class="card reveal">
+      <h2>Adventure with a Conscience</h2>
+      <p>The North Face invests in recycled materials, responsible sourcing, and circular programs—because the wild places we love are worth protecting.</p>
+      <ul class="muted">
+        <li>Recycled fills and fabrics across key lines.</li>
+        <li>Durable gear designed to be repaired, not replaced.</li>
+        <li>Partnerships that protect trails and landscapes globally.</li>
+      </ul>
+      <div class="quote" style="margin-top:1rem">
+        <p>“Wearing my first North Face jacket, I hiked through snowstorms in the Rockies without feeling the cold. That trip changed the way I saw the world.”</p>
+        <span>— Liam, Traveler & Photographer</span>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="final-cta reveal" id="contact">
+      <h2 style="margin-top:0">Ready for Your Next Adventure?</h2>
+      <p class="muted" style="max-width:720px; margin: .4rem auto 1.25rem;">
+        Weekend campout, international trek, or a rainy commute—pack smart, move light, and keep going.
+      </p>
+      <a class="btn" href="https://www.thenorthface.com/en-us" target="_blank" rel="noopener">Shop The North Face →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 — Aesthetic Blog Feature • “Never Stop Exploring”
+  </footer>
+
+  <!-- Tiny Scroll-Reveal (no libraries) -->
+  <script>
+    const onIntersect = (entries, obs)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show');
+          obs.unobserve(e.target);
+        }
+      });
+    };
+    const io = new IntersectionObserver(onIntersect, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
